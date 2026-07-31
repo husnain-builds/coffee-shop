@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { EspressoItem } from "@/lib/menu-data";
+import { parsePrice } from "@/lib/cart";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 type EspressoGridProps = {
   items: EspressoItem[];
@@ -17,15 +19,16 @@ export function EspressoGrid({ items }: EspressoGridProps) {
         <h2 id="espresso-heading">Espresso Classics</h2>
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 flex gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
         {items.map((item, index) => (
           <motion.article
             key={item.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 48 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, delay: index * 0.06 }}
-            className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
+            transition={{ duration: 0.5, delay: index * 0.08 }}
+            whileHover={{ y: -4 }}
+            className="card w-[min(85vw,340px)] shrink-0 overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)] lg:w-auto"
           >
             <div className="relative aspect-[4/3] bg-neutral-muted">
               <Image
@@ -33,7 +36,7 @@ export function EspressoGrid({ items }: EspressoGridProps) {
                 alt={item.name}
                 fill
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 33vw"
+                sizes="(max-width: 768px) 85vw, 33vw"
               />
               <span className="price-pill absolute right-3 top-3">
                 {item.price}
@@ -49,9 +52,17 @@ export function EspressoGrid({ items }: EspressoGridProps) {
               <p className="mt-2 text-sm leading-6 text-text-muted">
                 {item.description}
               </p>
-              <button type="button" className="btn-outlined mt-5 w-full">
-                Add to Order
-              </button>
+              <AddToCartButton
+                className="mt-5 w-full"
+                item={{
+                  id: item.id,
+                  name: item.name,
+                  price: parsePrice(item.price),
+                  priceLabel: item.price,
+                  image: item.image,
+                  category: "Espresso",
+                }}
+              />
             </div>
           </motion.article>
         ))}

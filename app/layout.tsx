@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Libre_Caslon_Text } from "next/font/google";
 import { StructuredData } from "@/components/StructuredData";
+import { AppProviders } from "@/components/providers/AppProviders";
 import { rootMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -65,7 +66,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <StructuredData />
-        {children}
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

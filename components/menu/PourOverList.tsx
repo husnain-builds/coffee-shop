@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { PourOverItem } from "@/lib/menu-data";
+import { parsePrice } from "@/lib/cart";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 type PourOverListProps = {
   items: PourOverItem[];
@@ -20,14 +22,15 @@ export function PourOverList({ items }: PourOverListProps) {
       <div className="mt-8 space-y-6">
         {items.map((item, index) => {
           const imageFirst = index % 2 === 0;
+          const fromX = imageFirst ? -56 : 56;
 
           return (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: fromX }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="card grid overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)] md:grid-cols-2"
             >
               <div
@@ -59,9 +62,18 @@ export function PourOverList({ items }: PourOverListProps) {
                   <span className="font-display text-xl text-primary">
                     {item.price}
                   </span>
-                  <button type="button" className="btn-primary">
-                    Select Profile
-                  </button>
+                  <AddToCartButton
+                    variant="primary"
+                    label="Add to Cart"
+                    item={{
+                      id: item.id,
+                      name: item.name,
+                      price: parsePrice(item.price),
+                      priceLabel: item.price,
+                      image: item.image,
+                      category: "Pour-Over",
+                    }}
+                  />
                 </div>
               </div>
             </motion.article>

@@ -4,9 +4,13 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { images } from "@/lib/images";
+import { parsePrice } from "@/lib/cart";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
+import { SlideIn } from "@/components/motion/SlideIn";
 
 const brews = [
   {
+    id: "yirgacheffe",
     tag: "Ethiopia",
     name: "Yirgacheffe",
     description: "Floral, bergamot, and bright citrus with a silky finish.",
@@ -14,6 +18,7 @@ const brews = [
     image: images.brewEthiopia,
   },
   {
+    id: "antigua",
     tag: "Guatemala",
     name: "Antigua",
     description: "Chocolate, caramel, and warm spice from volcanic soil.",
@@ -21,6 +26,7 @@ const brews = [
     image: images.brewGuatemala,
   },
   {
+    id: "kenya-aa",
     tag: "Kenya",
     name: "AA Reserve",
     description: "Blackcurrant acidity with a clean, wine-like body.",
@@ -28,6 +34,7 @@ const brews = [
     image: images.brewKenya,
   },
   {
+    id: "huila",
     tag: "Colombia",
     name: "Huila",
     description: "Brown sugar sweetness with a soft, nutty finish.",
@@ -36,31 +43,29 @@ const brews = [
   },
 ];
 
+const PER_PAGE = 3;
+
 export function FeaturedBrews() {
   const [page, setPage] = useState(0);
-  const visible = brews.slice(page, page + 3);
+  const maxPage = Math.max(0, Math.ceil(brews.length / PER_PAGE) - 1);
+  const visible = brews.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE);
   const canPrev = page > 0;
-  const canNext = page + 3 < brews.length;
+  const canNext = page < maxPage;
 
   return (
-    <section id="shop" className="bg-neutral py-16 sm:py-24">
+    <section id="shop" className="overflow-hidden bg-neutral py-16 sm:py-24">
       <div className="section-shell-wide">
         <div className="flex items-end justify-between gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <SlideIn>
             <h2 className="font-display text-3xl text-primary sm:text-4xl">
               Featured Brews
             </h2>
             <p className="mt-2 text-sm text-text-muted">
               Seasonal single-origin roasts, available while they last.
             </p>
-          </motion.div>
+          </SlideIn>
 
-          <div className="hidden gap-2 sm:flex">
+          <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setPage((p) => Math.max(0, p - 1))}
@@ -72,9 +77,7 @@ export function FeaturedBrews() {
             </button>
             <button
               type="button"
-              onClick={() =>
-                setPage((p) => (p + 3 < brews.length ? p + 1 : p))
-              }
+              onClick={() => setPage((p) => Math.min(maxPage, p + 1))}
               disabled={!canNext}
               className="btn-outlined !px-3 !py-3 disabled:cursor-not-allowed disabled:opacity-30"
               aria-label="Next brews"
@@ -84,42 +87,78 @@ export function FeaturedBrews() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {visible.map((brew, index) => (
-              <motion.article
-                key={brew.name}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
-                className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
-              >
-                <div className="relative aspect-[4/3] bg-neutral-muted">
-                  <Image
-                    src={brew.image}
-                    alt={brew.name}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                </div>
-                <div className="p-6">
-                  <span className="tag-secondary">{brew.tag}</span>
-                  <h3 className="mt-3 font-display text-xl text-primary">
-                    {brew.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-text-muted">
-                    {brew.description}
-                  </p>
-                  <p className="mt-4 font-display text-lg text-primary">
-                    {brew.price}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
+        <div className="relative mt-10 overflow-hidden">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={page}
+              initial={{ opacity: 0, x: 56 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -56 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {visible.map((brew, index) => (
+                <motion.article
+                  key={brew.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: index * 0.06 }}
+                  whileHover={{ y: -6 }}
+                  className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
+                >
+                  <div className="relative aspect-4/3 bg-neutral-muted">
+                    <Image
+                      src={brew.image}
+                      alt={brew.name}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <span className="tag-secondary">{brew.tag}</span>
+                    <h3 className="mt-3 font-display text-xl text-primary">
+                      {brew.name}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-text-muted">
+                      {brew.description}
+                    </p>
+                    <p className="mt-4 font-display text-lg text-primary">
+                      {brew.price}
+                    </p>
+                    <AddToCartButton
+                      className="mt-5 w-full"
+                      variant="primary"
+                      item={{
+                        id: brew.id,
+                        name: brew.name,
+                        price: parsePrice(brew.price),
+                        priceLabel: brew.price,
+                        image: brew.image,
+                        category: "Featured Brew",
+                      }}
+                    />
+                  </div>
+                </motion.article>
+              ))}
+            </motion.div>
           </AnimatePresence>
+        </div>
+
+        <div className="mt-6 flex justify-center gap-2">
+          {Array.from({ length: maxPage + 1 }, (_, index) => (
+            <button
+              key={index}
+              type="button"
+              onClick={() => setPage(index)}
+              aria-label={`Go to page ${index + 1}`}
+              className={`h-2 rounded-full transition-all ${
+                page === index
+                  ? "w-8 bg-primary"
+                  : "w-2 bg-primary/25 hover:bg-primary/40"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

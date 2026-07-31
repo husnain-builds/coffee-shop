@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import type { SeasonalItem } from "@/lib/menu-data";
+import { parsePrice } from "@/lib/cart";
+import { AddToCartButton } from "@/components/cart/AddToCartButton";
 
 type SeasonalGridProps = {
   items: SeasonalItem[];
@@ -23,10 +25,10 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
       <div className="mt-8 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         {featured ? (
           <motion.article
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.55 }}
             className="relative min-h-[320px] overflow-hidden rounded-[var(--radius-lg)] lg:min-h-[420px]"
           >
             <Image
@@ -38,7 +40,7 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
               priority
             />
             <div className="absolute inset-0 bg-linear-to-t from-primary/85 via-primary/30 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
+            <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
               <div className="max-w-md text-white">
                 {featured.badge ? (
                   <span className="label text-white/80">{featured.badge}</span>
@@ -50,7 +52,21 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
                   {featured.description}
                 </p>
               </div>
-              <span className="price-pill shrink-0">{featured.price}</span>
+              <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
+                <span className="price-pill">{featured.price}</span>
+                <AddToCartButton
+                  variant="secondary"
+                  label="Add to Cart"
+                  item={{
+                    id: featured.id,
+                    name: featured.name,
+                    price: parsePrice(featured.price),
+                    priceLabel: featured.price,
+                    image: featured.image,
+                    category: "Seasonal",
+                  }}
+                />
+              </div>
             </div>
           </motion.article>
         ) : null}
@@ -59,10 +75,11 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
           {others.map((item, index) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              whileHover={{ y: -4 }}
               className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
             >
               <div className="relative aspect-[16/10] bg-neutral-muted">
@@ -87,6 +104,17 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
                 <p className="mt-2 text-sm leading-6 text-text-muted">
                   {item.description}
                 </p>
+                <AddToCartButton
+                  className="mt-4 w-full"
+                  item={{
+                    id: item.id,
+                    name: item.name,
+                    price: parsePrice(item.price),
+                    priceLabel: item.price,
+                    image: item.image,
+                    category: "Seasonal",
+                  }}
+                />
               </div>
             </motion.article>
           ))}
