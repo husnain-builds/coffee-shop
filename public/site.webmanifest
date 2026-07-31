@@ -1,0 +1,22 @@
+{
+  "name": "The Artisan Roast",
+  "short_name": "Artisan Roast",
+  "description": "Artisan coffee roasted with care in Seattle.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f7f2",
+  "theme_color": "#3c2a21",
+  "icons": [
+    {
+      "src": "/icon",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

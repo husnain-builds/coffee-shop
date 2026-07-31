@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans, Libre_Caslon_Text } from "next/font/google";
+import { StructuredData } from "@/components/StructuredData";
+import { rootMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -14,9 +17,40 @@ const libreCaslon = Libre_Caslon_Text({
 });
 
 export const metadata: Metadata = {
-  title: "The Artisan Roast — Artisanal Brew & Hearth",
-  description:
-    "Small-batch coffee roasted with care. Shop featured brews, visit our hearth, and join the collective.",
+  metadataBase: new URL(siteConfig.url),
+  ...rootMetadata,
+  applicationName: siteConfig.name,
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+    shortcut: [{ url: "/favicon.ico" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: siteConfig.themeColor,
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -29,7 +63,10 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${libreCaslon.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <StructuredData />
+        {children}
+      </body>
     </html>
   );
 }

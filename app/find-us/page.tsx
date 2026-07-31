@@ -4,12 +4,14 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { LocationMap } from "@/components/find-us/LocationMap";
 import { FindUsPanel } from "@/components/find-us/FindUsPanel";
 import { FindUsFooter } from "@/components/find-us/FindUsFooter";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Find Us — The Artisan Roast",
   description:
     "Visit The Artisan Roast in downtown Seattle. View hours, directions, and live wait times.",
-};
+  path: "/find-us",
+});
 
 export default function FindUsPage() {
   return (

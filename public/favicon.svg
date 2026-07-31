@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="The Artisan Roast">
+  <rect width="32" height="32" rx="8" fill="#3C2A21"/>
+  <path d="M10 12h12v2a6 6 0 01-12 0v-2z" fill="#F9F7F2"/>
+  <path d="M11 10h10l1 2H10l1-2z" fill="#D4BDAC"/>
+  <path d="M12 22h8" stroke="#86935E" stroke-width="2" stroke-linecap="round"/>
+</svg>
