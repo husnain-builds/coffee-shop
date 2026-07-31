@@ -9,14 +9,13 @@ type PageMetadataOptions = {
 
 const sharedImages = [
   {
-    url: "/opengraph-image",
+    url: siteConfig.ogImage,
     width: 1200,
     height: 630,
     alt: "The Artisan Roast — artisan coffee in Seattle",
+    type: "image/jpeg",
   },
 ];
-
-const sharedTwitterImages = ["/twitter-image"];
 
 export function createPageMetadata({
   title,
@@ -43,7 +42,7 @@ export function createPageMetadata({
       site: siteConfig.twitterHandle,
       title,
       description,
-      images: sharedTwitterImages,
+      images: [siteConfig.ogImage],
     },
   };
 }
