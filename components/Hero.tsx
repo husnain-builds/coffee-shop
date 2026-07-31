@@ -23,7 +23,7 @@ const item = {
 
 export function Hero() {
   return (
-    <section id="top" className="relative min-h-[85svh] overflow-hidden">
+    <section id="top" className="relative min-h-72svh overflow-hidden sm:min-h-80svh lg:min-h-85svh">
       <motion.div
         initial={{ scale: 1.08 }}
         animate={{ scale: 1 }}
@@ -44,7 +44,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="section-shell-wide relative flex min-h-[85svh] items-center py-20">
+      <div className="section-shell-wide relative flex min-h-72svh items-center py-16 sm:min-h-80svh sm:py-20 lg:min-h-85svh">
         <motion.div
           variants={container}
           initial="hidden"

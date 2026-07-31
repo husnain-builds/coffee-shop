@@ -26,11 +26,13 @@
   --color-tertiary-hover: var(--tertiary-hover);
   --color-neutral: var(--neutral);
   --color-neutral-muted: var(--neutral-muted);
+  --color-neutral-border: var(--neutral-border);
   --color-text-muted: var(--text-muted);
   --font-sans: var(--font-dm-sans);
   --font-display: var(--font-libre-caslon);
   --radius-ds: var(--radius);
   --radius-ds-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
 }
 
 * {
@@ -85,6 +87,38 @@ button {
 .card {
   border-radius: var(--radius-lg);
   background: var(--white);
+}
+
+.shadow-card {
+  box-shadow: 0 8px 28px rgba(60, 42, 33, 0.06);
+}
+
+.shadow-card-lg {
+  box-shadow: 0 16px 48px rgba(60, 42, 33, 0.1);
+}
+
+.shadow-card-xl {
+  box-shadow: 0 16px 48px rgba(60, 42, 33, 0.12);
+}
+
+.shadow-elevated {
+  box-shadow: 0 8px 24px rgba(60, 42, 33, 0.12);
+}
+
+.shadow-drawer {
+  box-shadow: -12px 0 40px rgba(60, 42, 33, 0.15);
+}
+
+.shadow-pin {
+  box-shadow: 0 6px 20px rgba(60, 42, 33, 0.35);
+}
+
+.shadow-fab {
+  box-shadow: 0 4px 16px rgba(60, 42, 33, 0.25);
+}
+
+.shadow-toast {
+  box-shadow: 0 8px 24px rgba(60, 42, 33, 0.25);
 }
 
 /* Primary — solid dark brown, white text */
@@ -169,6 +203,10 @@ button {
 
 .btn-outlined:hover {
   background: rgba(60, 42, 33, 0.05);
+}
+
+.btn-outlined-icon {
+  padding: 0.75rem;
 }
 
 /* Outlined on dark hero backgrounds */
@@ -409,6 +447,11 @@ button {
 
 .loyalty-hero {
   min-height: 22rem;
+}
+
+.pickup-option:has(:checked) {
+  border-color: var(--primary);
+  background: var(--neutral-muted);
 }
 
 .nav-link-active {

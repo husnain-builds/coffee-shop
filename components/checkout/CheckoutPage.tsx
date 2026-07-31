@@ -84,6 +84,73 @@ export function CheckoutForm() {
     router.push("/order/complete");
   };
 
+  const orderSummary = (
+    <section className="card p-6">
+      <h2 className="font-display text-xl text-primary">Order Summary</h2>
+      <ul className="mt-5 space-y-4">
+        {items.map((item) => (
+          <li key={item.id} className="flex gap-3">
+            {item.image ? (
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-(--radius) bg-neutral-muted">
+                <Image
+                  src={item.image}
+                  alt=""
+                  fill
+                  className="object-cover"
+                  sizes="56px"
+                />
+              </div>
+            ) : (
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-(--radius) bg-secondary-light text-xl">
+                ☕
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium text-primary">
+                {item.name}
+              </p>
+              <p className="text-xs text-text-muted">
+                {item.category} · Qty {item.quantity}
+              </p>
+            </div>
+            <p className="shrink-0 text-sm font-semibold text-primary">
+              {formatPrice(item.price * item.quantity)}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-6 border-t border-neutral-border pt-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="text-text-muted">Brew prep estimate</span>
+          <span className="text-primary">{prepMinutes} min</span>
+        </div>
+        <div className="mt-3 flex items-center justify-between">
+          <span className="font-medium text-primary">Total</span>
+          <span className="font-display text-2xl text-primary">
+            {formatPrice(totalPrice)}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-6 hidden lg:block">
+        <button
+          type="submit"
+          disabled={submitting || !name.trim()}
+          className="btn-primary w-full disabled:cursor-wait disabled:opacity-60"
+        >
+          {submitting ? "Placing order…" : "Place Coffee Order"}
+        </button>
+        <Link
+          href="/menu"
+          className="mt-3 block text-center text-sm text-text-muted underline underline-offset-2 hover:text-primary"
+        >
+          Continue shopping
+        </Link>
+      </div>
+    </section>
+  );
+
   return (
     <div className="section-shell-wide py-10 sm:py-14">
       <motion.div
@@ -105,7 +172,11 @@ export function CheckoutForm() {
         onSubmit={handleSubmit}
         className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]"
       >
-        <div className="space-y-6">
+        <aside className="order-1 space-y-6 lg:order-2">
+          {orderSummary}
+        </aside>
+
+        <div className="order-2 space-y-6 lg:order-1">
           <section className="card p-6">
             <h2 className="font-display text-xl text-primary">Your Details</h2>
             <div className="mt-5 space-y-4">
@@ -145,7 +216,7 @@ export function CheckoutForm() {
             </p>
 
             <div className="mt-5 space-y-3">
-              <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius)] border border-[var(--neutral-border)] p-4 has-checked:border-primary has-checked:bg-neutral-muted">
+              <label className="flex cursor-pointer items-start gap-3 rounded-(--radius) border border-neutral-border p-4 pickup-option">
                 <input
                   type="radio"
                   name="pickup"
@@ -162,7 +233,7 @@ export function CheckoutForm() {
                 </span>
               </label>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-[var(--radius)] border border-[var(--neutral-border)] p-4 has-checked:border-primary has-checked:bg-neutral-muted">
+              <label className="flex cursor-pointer items-start gap-3 rounded-(--radius) border border-neutral-border p-4 pickup-option">
                 <input
                   type="radio"
                   name="pickup"
@@ -197,61 +268,12 @@ export function CheckoutForm() {
               </label>
             </div>
           </section>
-        </div>
 
-        <aside className="space-y-6">
-          <section className="card p-6">
-            <h2 className="font-display text-xl text-primary">Order Summary</h2>
-            <ul className="mt-5 space-y-4">
-              {items.map((item) => (
-                <li key={item.id} className="flex gap-3">
-                  {item.image ? (
-                    <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[var(--radius)] bg-neutral-muted">
-                      <Image
-                        src={item.image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        sizes="56px"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[var(--radius)] bg-secondary-light text-xl">
-                      ☕
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-primary">
-                      {item.name}
-                    </p>
-                    <p className="text-xs text-text-muted">
-                      {item.category} · Qty {item.quantity}
-                    </p>
-                  </div>
-                  <p className="text-sm font-semibold text-primary">
-                    {formatPrice(item.price * item.quantity)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 border-t border-[var(--neutral-border)] pt-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-text-muted">Brew prep estimate</span>
-                <span className="text-primary">{prepMinutes} min</span>
-              </div>
-              <div className="mt-3 flex items-center justify-between">
-                <span className="font-medium text-primary">Total</span>
-                <span className="font-display text-2xl text-primary">
-                  {formatPrice(totalPrice)}
-                </span>
-              </div>
-            </div>
-
+          <div className="lg:hidden">
             <button
               type="submit"
               disabled={submitting || !name.trim()}
-              className="btn-primary mt-6 w-full disabled:cursor-wait disabled:opacity-60"
+              className="btn-primary w-full disabled:cursor-wait disabled:opacity-60"
             >
               {submitting ? "Placing order…" : "Place Coffee Order"}
             </button>
@@ -261,8 +283,8 @@ export function CheckoutForm() {
             >
               Continue shopping
             </Link>
-          </section>
-        </aside>
+          </div>
+        </div>
       </form>
     </div>
   );

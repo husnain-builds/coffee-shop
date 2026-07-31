@@ -18,7 +18,7 @@ export function MemberBenefits() {
         >
           Crafted Member Benefits
         </h2>
-        <div className="mx-auto mt-4 h-px w-16 bg-[var(--neutral-border)]" />
+        <div className="mx-auto mt-4 h-px w-16 bg-neutral-border" />
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -29,10 +29,10 @@ export function MemberBenefits() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, delay: index * 0.06 }}
-            className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
+            className="card overflow-hidden shadow-card"
           >
             {benefit.variant === "image" ? (
-              <div className="relative aspect-[16/10] bg-neutral-muted">
+              <div className="relative aspect-16/10 bg-neutral-muted">
                 <Image
                   src={benefit.image}
                   alt=""
@@ -47,7 +47,7 @@ export function MemberBenefits() {
                 ) : null}
               </div>
             ) : (
-              <div className="flex aspect-[16/10] items-center justify-center bg-secondary-light">
+              <div className="flex aspect-16/10 items-center justify-center bg-secondary-light">
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-2xl shadow-sm">
                   🎂
                 </span>

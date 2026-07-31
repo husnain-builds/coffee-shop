@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function FindUsFooter() {
   return (
-    <footer className="border-t border-[var(--neutral-border)] bg-neutral-muted">
+    <footer className="border-t border-neutral-border bg-neutral-muted">
       <div className="section-shell-wide flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-display text-lg text-primary">The Artisan Roast</p>

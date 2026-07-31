@@ -41,7 +41,7 @@ export function FeatureSections() {
               section.imageLeft ? "" : "lg:[&>*:first-child]:order-2"
             }`}
           >
-            <div className="relative aspect-[4/3] overflow-hidden bg-cream-dark shadow-lg">
+            <div className="relative aspect-4/3 overflow-hidden bg-cream-dark shadow-lg">
               <Image
                 src={section.image}
                 alt={section.title}

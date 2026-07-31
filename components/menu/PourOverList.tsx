@@ -31,10 +31,10 @@ export function PourOverList({ items }: PourOverListProps) {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="card grid overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)] md:grid-cols-2"
+              className="card grid overflow-hidden shadow-card md:grid-cols-2"
             >
               <div
-                className={`relative min-h-[220px] bg-neutral-muted md:min-h-[280px] ${
+                className={`relative min-h-55 bg-neutral-muted md:min-h-70 ${
                   imageFirst ? "md:order-1" : "md:order-2"
                 }`}
               >

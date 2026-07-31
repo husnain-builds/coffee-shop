@@ -25,7 +25,7 @@ export function CartButton() {
         <motion.span
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
-          className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-tertiary px-1 text-[10px] font-bold text-white"
+          className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-tertiary px-1 text-2.5 font-bold text-white"
         >
           {totalItems > 9 ? "9+" : totalItems}
         </motion.span>

@@ -13,7 +13,7 @@ export function LoyaltyDashboard() {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.1 }}
-        className="card grid gap-8 p-6 shadow-[0_16px_48px_rgba(60,42,33,0.12)] sm:p-8 lg:grid-cols-2 lg:gap-10"
+        className="card grid gap-8 p-6 shadow-card-xl sm:p-8 lg:grid-cols-2 lg:gap-10"
       >
         <div>
           <p className="label text-text-muted">Current Balance</p>

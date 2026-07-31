@@ -79,7 +79,7 @@ export function FindUsPanel() {
           </p>
         </div>
 
-        <ul className="mt-5 divide-y divide-[var(--neutral-border)] border-t border-[var(--neutral-border)]">
+        <ul className="mt-5 divide-y divide-neutral-border border-t border-neutral-border">
           {gatheringHours.map((row) => (
             <li
               key={row.days}

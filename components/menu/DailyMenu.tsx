@@ -130,7 +130,7 @@ export function DailyMenu() {
       </div>
 
       {!hasResults ? (
-        <p className="mt-16 rounded-[var(--radius-lg)] border border-[var(--neutral-border)] bg-white px-6 py-10 text-center text-sm text-text-muted">
+        <p className="mt-16 rounded-(--radius-lg) border border-neutral-border bg-white px-6 py-10 text-center text-sm text-text-muted">
           No menu items match your search. Try a different filter or search term.
         </p>
       ) : (

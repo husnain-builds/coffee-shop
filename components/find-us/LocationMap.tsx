@@ -4,17 +4,17 @@ import { location } from "@/lib/location-data";
 
 export function LocationMap() {
   return (
-    <div className="relative min-h-[320px] bg-neutral-muted lg:min-h-full lg:h-full">
+    <div className="relative min-h-80 bg-neutral-muted lg:min-h-full lg:h-full">
       <iframe
         title="Map showing The Artisan Roast in downtown Seattle"
         src={location.mapEmbedUrl}
-        className="absolute inset-0 h-full w-full border-0 grayscale-[15%]"
+        className="absolute inset-0 h-full w-full border-0 grayscale-15"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />
 
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-4 top-4 max-w-[240px] rounded-[var(--radius-lg)] bg-white p-4 shadow-[0_8px_24px_rgba(60,42,33,0.12)] sm:left-6 sm:top-6">
+        <div className="absolute left-4 top-4 max-w-60 rounded-(--radius-lg) bg-white p-4 shadow-elevated sm:left-6 sm:top-6">
           <div className="flex items-start gap-3">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral text-primary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -32,10 +32,10 @@ export function LocationMap() {
         </div>
 
         <div
-          className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-full"
+          className="absolute left-1/2 top-42% -translate-x-1/2 -translate-y-full"
           aria-hidden="true"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-[0_6px_20px_rgba(60,42,33,0.35)]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-pin">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
               <path d="M8 3h8l1 5H7l1-5z" />
               <path d="M6 8h12v10a2 2 0 01-2 2H8a2 2 0 01-2-2V8z" />
@@ -50,7 +50,7 @@ export function LocationMap() {
             href={location.directionsUrl}
             target="_blank"
             rel="noreferrer"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-[0_4px_16px_rgba(60,42,33,0.25)] transition-colors hover:bg-primary-hover"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white shadow-fab transition-colors hover:bg-primary-hover"
             aria-label="Get directions"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -60,14 +60,14 @@ export function LocationMap() {
           </a>
           <button
             type="button"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-medium text-white shadow-[0_4px_16px_rgba(60,42,33,0.25)]"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-medium text-white shadow-fab"
             aria-label="Zoom in"
           >
             +
           </button>
           <button
             type="button"
-            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-medium text-white shadow-[0_4px_16px_rgba(60,42,33,0.25)]"
+            className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-medium text-white shadow-fab"
             aria-label="Zoom out"
           >
             −

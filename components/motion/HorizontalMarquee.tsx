@@ -17,13 +17,13 @@ export function HorizontalMarquee() {
   return (
     <section
       aria-hidden="true"
-      className="overflow-hidden border-y border-[var(--neutral-border)] bg-primary py-4"
+      className="overflow-hidden border-y border-neutral-border bg-primary py-4"
     >
       <div className="marquee-track flex w-max gap-10 whitespace-nowrap">
         {track.map((item, index) => (
           <span
             key={`${item}-${index}`}
-            className="inline-flex items-center gap-10 text-sm font-medium uppercase tracking-[0.18em] text-white/90"
+            className="inline-flex items-center gap-10 text-sm font-medium uppercase tracking-widest text-white/90"
           >
             {item}
             <span className="text-tertiary">◆</span>

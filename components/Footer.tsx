@@ -8,10 +8,11 @@ const exploreLinks = [
   { href: "/menu", label: "Menu" },
   { href: "/find-us", label: "Find Us" },
   { href: "/loyalty", label: "Loyalty" },
+  { href: "/our-story", label: "Our Story" },
 ];
 
 const companyLinks = [
-  { href: "/#story", label: "Our Story" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/#contact", label: "Contact Us" },
   { href: "/#contact", label: "Careers" },
 ];
@@ -29,7 +30,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--neutral-border)] bg-neutral-muted">
+    <footer className="border-t border-neutral-border bg-neutral-muted">
       <div className="section-shell-wide py-14 sm:py-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -109,9 +110,11 @@ export function Footer() {
         </motion.div>
       </div>
 
-      <div className="border-t border-[var(--neutral-border)] py-6">
+      <div className="border-t border-neutral-border py-6">
         <div className="section-shell-wide flex flex-col gap-4 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} The Artisan Roast. All rights reserved.</p>
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} The Artisan Roast. All rights reserved.
+          </p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-primary">
               Privacy Policy

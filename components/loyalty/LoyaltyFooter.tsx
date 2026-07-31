@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function LoyaltyFooter() {
   return (
-    <footer className="border-t border-[var(--neutral-border)] bg-neutral-muted">
+    <footer className="border-t border-neutral-border bg-neutral-muted">
       <div className="section-shell-wide flex flex-col gap-6 py-10 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="font-display text-xl text-primary">The Artisan Roast</p>
@@ -27,7 +27,7 @@ export function LoyaltyFooter() {
         </nav>
       </div>
 
-      <div className="border-t border-[var(--neutral-border)] py-5">
+      <div className="border-t border-neutral-border py-5">
         <p className="section-shell-wide text-right text-xs text-text-muted">
           © {new Date().getFullYear()} The Artisan Roast. Handcrafted in Seattle.
         </p>

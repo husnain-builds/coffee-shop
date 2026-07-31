@@ -14,9 +14,9 @@ export function BentoGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="card relative flex min-h-[280px] flex-col justify-between overflow-hidden p-8 sm:col-span-1 sm:row-span-1 lg:min-h-[320px]"
+          className="card relative flex min-h-70 flex-col justify-between overflow-hidden p-6 pb-44 sm:p-8 sm:pb-48 sm:col-span-1 sm:row-span-1 lg:min-h-80 lg:pb-8"
         >
-          <div>
+          <div className="relative z-10 max-w-56 sm:max-w-xs">
             <h3 className="font-display text-2xl text-primary">
               The Pour-Over Bar
             </h3>
@@ -28,7 +28,7 @@ export function BentoGrid() {
               Reserve a Seat
             </a>
           </div>
-          <div className="pointer-events-none absolute bottom-4 right-4 h-36 w-44 overflow-hidden rounded-[var(--radius)] sm:bottom-6 sm:right-6 sm:h-40 sm:w-52">
+          <div className="pointer-events-none absolute bottom-4 right-4 z-0 h-32 w-36 overflow-hidden rounded-(--radius) sm:bottom-6 sm:right-6 sm:h-40 sm:w-52 lg:h-36 lg:w-44">
             <Image
               src={images.pourOver}
               alt="Iced pour-over with cream swirling in a glass"
@@ -45,7 +45,7 @@ export function BentoGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.05 }}
-          className="flex min-h-[280px] flex-col justify-between rounded-[var(--radius-lg)] bg-primary p-8 text-white lg:min-h-[320px]"
+          className="flex min-h-70 flex-col justify-between rounded-(--radius-lg) bg-primary p-8 text-white lg:min-h-80"
         >
           <div>
             <span
@@ -70,7 +70,7 @@ export function BentoGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex min-h-[240px] flex-col justify-between rounded-[var(--radius-lg)] bg-secondary p-8 lg:min-h-[280px]"
+          className="flex min-h-60 flex-col justify-between rounded-(--radius-lg) bg-secondary p-8 lg:min-h-70"
         >
           <div>
             <h3 className="font-display text-2xl text-primary">
@@ -95,7 +95,7 @@ export function BentoGrid() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative min-h-[280px] overflow-hidden rounded-[var(--radius-lg)] sm:col-span-1 lg:min-h-[320px]"
+          className="relative min-h-70 overflow-hidden rounded-(--radius-lg) sm:col-span-1 lg:min-h-80"
         >
           <Image
             src={images.cafeCollective}

@@ -29,7 +29,7 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55 }}
-            className="relative min-h-[320px] overflow-hidden rounded-[var(--radius-lg)] lg:min-h-[420px]"
+            className="relative min-h-80 overflow-hidden rounded-(--radius-lg) lg:min-h-105"
           >
             <Image
               src={featured.image}
@@ -71,7 +71,7 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
           </motion.article>
         ) : null}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="grid gap-6 lg:grid-cols-1">
           {others.map((item, index) => (
             <motion.article
               key={item.id}
@@ -80,9 +80,9 @@ export function SeasonalGrid({ items }: SeasonalGridProps) {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
               whileHover={{ y: -4 }}
-              className="card overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)]"
+              className="card overflow-hidden shadow-card"
             >
-              <div className="relative aspect-[16/10] bg-neutral-muted">
+              <div className="relative aspect-16/10 bg-neutral-muted">
                 <Image
                   src={item.image}
                   alt={item.name}

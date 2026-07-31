@@ -10,11 +10,11 @@ const links = [
   { href: "/menu", label: "Menu", key: "menu" as const },
   { href: "/find-us", label: "Find Us", key: "find" as const },
   { href: "/loyalty", label: "Loyalty", key: "loyalty" as const },
-  { href: "/#story", label: "Our Story", key: "story" as const },
+  { href: "/our-story", label: "Our Story", key: "story" as const },
 ];
 
 type SiteNavProps = {
-  activePath?: "home" | "menu" | "find-us" | "loyalty";
+  activePath?: "home" | "menu" | "find-us" | "loyalty" | "our-story";
 };
 
 function isLinkActive(
@@ -25,6 +25,7 @@ function isLinkActive(
   if (key === "menu") return activePath === "menu";
   if (key === "find") return activePath === "find-us";
   if (key === "loyalty") return activePath === "loyalty";
+  if (key === "story") return activePath === "our-story";
   return false;
 }
 
@@ -36,16 +37,16 @@ export function SiteNav({ activePath }: SiteNavProps) {
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 border-b border-[var(--neutral-border)] bg-neutral"
+      className="sticky top-0 z-50 border-b border-neutral-border bg-neutral"
     >
       <nav
         aria-label="Primary navigation"
-        className="section-shell-wide flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]"
+        className="section-shell-wide flex h-16 items-center justify-between gap-3 sm:h-18 sm:gap-4"
       >
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 shrink items-center gap-2 sm:gap-3">
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] text-primary transition-colors hover:bg-neutral-muted lg:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-(--radius) text-primary transition-colors hover:bg-neutral-muted md:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
@@ -63,14 +64,14 @@ export function SiteNav({ activePath }: SiteNavProps) {
 
           <Link
             href="/"
-            className="truncate font-display text-lg text-primary sm:text-xl"
+            className="truncate font-display text-base text-primary sm:text-xl"
             aria-label="The Artisan Roast home"
           >
             The Artisan Roast
           </Link>
         </div>
 
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 lg:flex">
+        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 md:flex xl:gap-8">
           {links.map((link) => {
             const isActive = isLinkActive(link.key, activePath);
 
@@ -78,7 +79,7 @@ export function SiteNav({ activePath }: SiteNavProps) {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`text-sm transition-colors hover:text-primary ${
+                  className={`whitespace-nowrap text-sm transition-colors hover:text-primary ${
                     isActive
                       ? "nav-link-active font-medium"
                       : "text-primary/75"
@@ -92,24 +93,7 @@ export function SiteNav({ activePath }: SiteNavProps) {
           })}
         </ul>
 
-        <div className="flex items-center gap-3 sm:gap-4">
-          <div className="input-search hidden max-w-[11rem] md:flex lg:max-w-xs">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="shrink-0 text-primary/45"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3-3" />
-            </svg>
-            <input type="search" placeholder="Search" aria-label="Search site" />
-          </div>
-
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <CartButton />
         </div>
       </nav>
@@ -121,7 +105,7 @@ export function SiteNav({ activePath }: SiteNavProps) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[var(--neutral-border)] lg:hidden"
+            className="overflow-hidden border-t border-neutral-border md:hidden"
           >
             <ul className="section-shell-wide flex flex-col gap-1 py-3">
               {links.map((link) => {

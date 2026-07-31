@@ -34,7 +34,7 @@ export function OrderCompleteClient() {
     return (
       <>
         <SiteNav />
-        <main className="flex min-h-[60vh] items-center justify-center bg-neutral">
+        <main className="flex min-h-60vh items-center justify-center bg-neutral">
           <p className="text-sm text-text-muted">Loading your order…</p>
         </main>
       </>
@@ -50,7 +50,7 @@ export function OrderCompleteClient() {
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="card overflow-hidden shadow-[0_16px_48px_rgba(60,42,33,0.1)]"
+            className="card overflow-hidden shadow-card-lg"
           >
             <div className="bg-primary px-6 py-8 text-center text-white sm:px-10">
               <motion.div
@@ -71,13 +71,13 @@ export function OrderCompleteClient() {
 
             <div className="space-y-6 p-6 sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-[var(--radius-lg)] bg-neutral-muted p-4">
+                <div className="rounded-(--radius-lg) bg-neutral-muted p-4">
                   <p className="label text-text-muted">Order number</p>
                   <p className="mt-1 font-display text-xl text-primary">
                     {order.id}
                   </p>
                 </div>
-                <div className="rounded-[var(--radius-lg)] bg-tertiary/15 p-4">
+                <div className="rounded-(--radius-lg) bg-tertiary/15 p-4">
                   <p className="label text-tertiary">Ready for pickup</p>
                   <p className="mt-1 font-display text-xl text-primary">
                     {formatOrderTime(order.readyAt)}
@@ -88,7 +88,7 @@ export function OrderCompleteClient() {
                 </div>
               </div>
 
-              <div className="rounded-[var(--radius-lg)] border border-[var(--neutral-border)] p-4">
+              <div className="rounded-(--radius-lg) border border-neutral-border p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm text-text-muted">
                     {formatOrderDate(order.placedAt)}
@@ -110,10 +110,10 @@ export function OrderCompleteClient() {
                   {order.items.map((item) => (
                     <li
                       key={item.id}
-                      className="flex items-center gap-3 border-b border-[var(--neutral-border)] pb-3 last:border-0 last:pb-0"
+                      className="flex items-center gap-3 border-b border-neutral-border pb-3 last:border-0 last:pb-0"
                     >
                       {item.image ? (
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-[var(--radius)]">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-(--radius)">
                           <Image
                             src={item.image}
                             alt=""
@@ -144,7 +144,7 @@ export function OrderCompleteClient() {
               </div>
 
               {order.notes ? (
-                <div className="rounded-[var(--radius-lg)] bg-neutral-muted p-4">
+                <div className="rounded-(--radius-lg) bg-neutral-muted p-4">
                   <p className="label text-text-muted">Brew notes</p>
                   <p className="mt-1 text-sm text-primary">{order.notes}</p>
                 </div>

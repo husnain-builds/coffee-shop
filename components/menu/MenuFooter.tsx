@@ -5,7 +5,7 @@ import { CartButton } from "@/components/cart/CartButton";
 
 export function MenuFooter() {
   return (
-    <footer className="border-t border-[var(--neutral-border)] bg-neutral">
+    <footer className="border-t border-neutral-border bg-neutral">
       <div className="section-shell-wide flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-text-muted">
           © {new Date().getFullYear()} The Artisan Roast. Handcrafted in Seattle.
@@ -26,7 +26,7 @@ export function MenuFooter() {
         <div className="flex items-center gap-3 sm:justify-end">
           <Link
             href="/#contact"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--neutral-border)] text-primary transition-colors hover:bg-neutral-muted"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-border text-primary transition-colors hover:bg-neutral-muted"
             aria-label="Account"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">

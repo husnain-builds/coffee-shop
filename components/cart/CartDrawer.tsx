@@ -28,7 +28,7 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeCart}
-            className="fixed inset-0 z-[60] bg-primary/40 backdrop-blur-[2px]"
+            className="fixed inset-0 z-60 bg-primary/40 backdrop-blur-xs"
             aria-label="Close cart"
           />
           <motion.aside
@@ -36,10 +36,10 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
-            className="fixed inset-y-0 right-0 z-[70] flex w-full max-w-md flex-col bg-neutral shadow-[-12px_0_40px_rgba(60,42,33,0.15)]"
+            className="fixed inset-y-0 right-0 z-70 flex w-full max-w-md flex-col bg-neutral pb-[env(safe-area-inset-bottom)] shadow-drawer"
             aria-label="Shopping cart"
           >
-            <div className="flex items-center justify-between border-b border-[var(--neutral-border)] px-6 py-5">
+            <div className="flex items-center justify-between border-b border-neutral-border px-6 py-5">
               <div>
                 <h2 className="font-display text-2xl text-primary">Your Cart</h2>
                 <p className="text-sm text-text-muted">
@@ -49,7 +49,7 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={closeCart}
-                className="flex h-10 w-10 items-center justify-center rounded-[var(--radius)] text-primary hover:bg-neutral-muted"
+                className="flex h-10 w-10 items-center justify-center rounded-(--radius) text-primary hover:bg-neutral-muted"
                 aria-label="Close cart panel"
               >
                 ✕
@@ -79,7 +79,7 @@ export function CartDrawer() {
                       className="card flex gap-4 p-4"
                     >
                       {item.image ? (
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-[var(--radius)] bg-neutral-muted">
+                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-(--radius) bg-neutral-muted">
                           <Image
                             src={item.image}
                             alt=""
@@ -89,7 +89,7 @@ export function CartDrawer() {
                           />
                         </div>
                       ) : (
-                        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-[var(--radius)] bg-secondary-light text-2xl">
+                        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-(--radius) bg-secondary-light text-2xl">
                           ☕
                         </div>
                       )}
@@ -101,8 +101,8 @@ export function CartDrawer() {
                         <p className="mt-1 text-sm font-semibold text-primary">
                           {item.priceLabel}
                         </p>
-                        <div className="mt-3 flex items-center gap-3">
-                          <div className="inline-flex items-center rounded-[var(--radius)] border border-[var(--neutral-border)]">
+                        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <div className="inline-flex items-center rounded-(--radius) border border-neutral-border">
                             <button
                               type="button"
                               onClick={() =>
@@ -143,7 +143,7 @@ export function CartDrawer() {
             </div>
 
             {items.length > 0 ? (
-              <div className="border-t border-[var(--neutral-border)] px-6 py-5">
+              <div className="border-t border-neutral-border px-6 py-5">
                 <div className="flex items-center justify-between">
                   <span className="text-sm text-text-muted">Subtotal</span>
                   <span className="font-display text-2xl text-primary">

@@ -25,7 +25,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-[var(--neutral-border)] bg-white py-16 sm:py-24"
+      className="border-t border-neutral-border bg-white py-16 sm:py-24"
     >
       <div className="section-shell-wide grid gap-12 lg:grid-cols-2 lg:gap-16">
         <motion.div
@@ -66,7 +66,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="card border border-[var(--neutral-border)] bg-neutral p-6 sm:p-8"
+          className="card border border-neutral-border bg-neutral p-6 sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div>

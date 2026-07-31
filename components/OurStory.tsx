@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { images } from "@/lib/images";
 
@@ -13,7 +14,7 @@ export function OurStory() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
-          className="card relative aspect-[4/5] overflow-hidden"
+          className="card relative aspect-4/5 overflow-hidden"
         >
           <Image
             src={images.roaster}
@@ -33,8 +34,8 @@ export function OurStory() {
           <p className="label text-text-muted">Our Coffee</p>
           <h2 className="mt-4 font-display text-3xl leading-tight text-primary sm:text-4xl">
             Our Story: From Bean
-            <br />
-            to Hearth
+            <br className="hidden sm:block" />
+            {" "}to Hearth
           </h2>
           <p className="mt-5 text-sm leading-7 text-text-muted sm:text-base">
             We began with a simple belief: coffee should feel like coming home.
@@ -46,12 +47,12 @@ export function OurStory() {
             treat each step as craft—not commodity. That is the hearth we invite
             you into.
           </p>
-          <a
-            href="#contact"
+          <Link
+            href="/our-story"
             className="mt-8 inline-block border-b border-primary pb-1 text-sm font-semibold text-primary transition-colors hover:text-primary-hover"
           >
-            Learn our journey
-          </a>
+            Read our full story
+          </Link>
         </motion.div>
       </div>
     </section>

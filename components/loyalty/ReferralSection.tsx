@@ -25,7 +25,7 @@ export function ReferralSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.5 }}
-        className="grid gap-8 rounded-[var(--radius-lg)] bg-primary p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
+        className="grid gap-8 rounded-(--radius-lg) bg-primary p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12"
       >
         <div className="text-white">
           <h2 id="referral-heading" className="font-display text-3xl sm:text-4xl">

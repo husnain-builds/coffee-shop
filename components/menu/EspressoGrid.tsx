@@ -19,7 +19,7 @@ export function EspressoGrid({ items }: EspressoGridProps) {
         <h2 id="espresso-heading">Espresso Classics</h2>
       </div>
 
-      <div className="mt-8 flex gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible">
+      <div className="horizontal-scroll-row mt-8 flex gap-5 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
         {items.map((item, index) => (
           <motion.article
             key={item.id}
@@ -28,9 +28,9 @@ export function EspressoGrid({ items }: EspressoGridProps) {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: index * 0.08 }}
             whileHover={{ y: -4 }}
-            className="card w-[min(85vw,340px)] shrink-0 overflow-hidden shadow-[0_8px_28px_rgba(60,42,33,0.06)] lg:w-auto"
+            className="card w-[min(85vw,340px)] shrink-0 overflow-hidden shadow-card lg:w-auto"
           >
-            <div className="relative aspect-[4/3] bg-neutral-muted">
+            <div className="relative aspect-4/3 bg-neutral-muted">
               <Image
                 src={item.image}
                 alt={item.name}

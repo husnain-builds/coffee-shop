@@ -63,8 +63,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${dmSans.variable} ${libreCaslon.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full">
+      <body className="min-h-full" suppressHydrationWarning>
         <StructuredData />
         <AppProviders>{children}</AppProviders>
       </body>
