@@ -1,0 +1,41 @@
+/** Verified Unsplash URLs (HTTP 200) used across the site. */
+export const images = {
+  hero:
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80",
+  roaster:
+    "https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800&q=80",
+  brewEthiopia:
+    "https://images.unsplash.com/photo-1511920170033-f8396924c348?w=600&q=80",
+  brewGuatemala:
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+  brewKenya:
+    "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80",
+  brewColombia:
+    "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80",
+  pourOver:
+    "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=480&h=360&fit=crop&q=80",
+  cafeCollective:
+    "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=900&q=80",
+  menuCappuccino:
+    "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=450&fit=crop&q=80",
+  menuEspresso:
+    "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&h=450&fit=crop&q=80",
+  menuCortado:
+    "https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&h=450&fit=crop&q=80",
+  menuPourOverEthiopia:
+    "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=700&h=500&fit=crop&q=80",
+  menuPourOverColombia:
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&h=500&fit=crop&q=80",
+  menuMatcha:
+    "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=900&h=500&fit=crop&q=80",
+  menuSpicedHearth:
+    "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=600&h=450&fit=crop&q=80",
+  menuHibiscus:
+    "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=450&fit=crop&q=80",
+  loyaltyHero:
+    "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80",
+  loyaltyEarlyRelease:
+    "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=400&fit=crop&q=80",
+  loyaltyZeroWaste:
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop&q=80",
+} as const;
